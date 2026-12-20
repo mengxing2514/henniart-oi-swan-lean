@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use these Lean proofs, please cite this repository and identify the revision you used."
+title: "The Henniart–Oi conjecture on Swan exponents: Lean formalization"
+type: software
+authors:
+  - family-names: Chen
+    given-names: Wenxuan
+    orcid: "https://orcid.org/0009-0007-1108-7147"
+version: "0.1.0"
+date-released: "2026-12-20"
+repository-code: "https://github.com/mengxing2514/henniart-oi-swan-lean"
+license-url: "https://github.com/mengxing2514/henniart-oi-swan-lean/blob/main/LICENSE"
+abstract: >-
+  Lean proofs of the Henniart–Oi inequality for Swan exponents in residue
+  characteristic two, an upper bound on the gap in mixed characteristic,
+  and strictness for nontrivial irreducible orthogonal representations
+  when wild inertia is the whole Galois group.
+keywords:
+  - Swan conductor
+  - wild ramification
+  - Galois representations
+  - local fields
+  - Lean 4

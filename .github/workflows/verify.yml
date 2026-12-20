@@ -1,0 +1,46 @@
+name: Verify Lean proofs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+          build: "false"
+          test: "false"
+          lint: "false"
+      - name: Fetch Mathlib modules and their dependencies
+        shell: bash
+        run: |
+          awk '/^public import Mathlib\./ {print $3}' *.lean Swan/*.lean | sort -u > "$RUNNER_TEMP/imports"
+          mapfile -t modules < "$RUNNER_TEMP/imports"
+          test "${#modules[@]}" -gt 0
+          lake exe cache get "${modules[@]}"
+      - name: Build the main proof and the corollaries
+        run: lake --wfail build Swan Swan.Corollaries
+      - name: Check statements and axiom dependencies against the reference reports
+        shell: bash
+        run: |
+          lake env lean -j1 -DwarningAsError=true Audit.lean | tee "$RUNNER_TEMP/main.txt"
+          diff -u Lean-audit.txt "$RUNNER_TEMP/main.txt"
+          lake env lean -j1 -DwarningAsError=true AuditCorollaries.lean | tee "$RUNNER_TEMP/corollaries.txt"
+          diff -u Corollaries-audit.txt "$RUNNER_TEMP/corollaries.txt"
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json

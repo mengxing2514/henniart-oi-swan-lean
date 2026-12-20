@@ -1,0 +1,28 @@
+@Swan.LocalField.orthogonal_gap_of_form : ∀ {F : Type u_1} {E : Type u_2} [inst : Field F] [inst_1 : ValuativeRel F]
+  [inst_2 : TopologicalSpace F] [inst_3 : IsNonarchimedeanLocalField F] [inst_4 : Field E] [inst_5 : ValuativeRel E]
+  [inst_6 : TopologicalSpace E] [inst_7 : IsNonarchimedeanLocalField E] [inst_8 : Algebra F E]
+  [inst_9 : ContinuousSMul F E] [inst_10 : FiniteDimensional F E]
+  [inst_11 : CharP (IsLocalRing.ResidueField ↥(ValuativeRel.valuation F).integer) 2] {V : Type u_3}
+  [inst_12 : AddCommGroup V] [inst_13 : Module ℂ V] [FiniteDimensional ℂ V],
+  Swan.DVR.idealRam Gal(E/F) (↥(ValuativeRel.valuation E).integer) 1 = ⊤ →
+    ∀ (ρ : Representation ℂ Gal(E/F) V) [ρ.IsIrreducible],
+      ¬ρ.IsTrivial →
+        ∀ (B : LinearMap.BilinForm ℂ V),
+          B ≠ 0 →
+            B.IsSymm →
+              (∀ (g : Gal(E/F)) (v w : V), (B ((ρ g) v)) ((ρ g) w) = (B v) w) →
+                1 ≤
+                  Swan.LocalField.exponent ρ - Swan.LocalField.exponent (Swan.symSq ρ) +
+                    Swan.LocalField.exponent (Swan.altSq ρ)
+@Swan.Filtration.change_at_cut : ∀ {G : Type u_1} {V : Type u_2} [inst : Group G] [inst_1 : Finite G]
+  [inst_2 : AddCommGroup V] [inst_3 : Module ℂ V] [FiniteDimensional ℂ V] (F : Swan.Filtration G) {e : ℝ},
+  0 ≤ e →
+    F.LocalLaws e →
+      ∀ (ρ : Representation ℂ G V),
+        Swan.Live ρ ⊤ →
+          1 < Module.finrank ℂ V →
+            ∀ {χ : G →* ℂ} {T : Module.End ℂ V} (cut : F.AtCut ρ χ T),
+              have d := (F.sub χ.ker).delta (Swan.positive ⋯);
+              |F.delta ρ - d| ≤ d
+'Swan.LocalField.orthogonal_gap_of_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swan.Filtration.change_at_cut' depends on axioms: [propext, Classical.choice, Quot.sound]

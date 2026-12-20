@@ -1,0 +1,9 @@
+/.lake
+/Scratch
+*.olean
+*.ilean
+*.olean.private
+*.olean.server
+*.ir
+*.trace
+*.log

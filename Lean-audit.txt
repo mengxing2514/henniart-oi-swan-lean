@@ -1,0 +1,64 @@
+@Swan.LocalField.henniart_oi : ∀ {F : Type u_1} {E : Type u_2} [inst : Field F] [inst_1 : ValuativeRel F]
+  [inst_2 : TopologicalSpace F] [inst_3 : IsNonarchimedeanLocalField F] [inst_4 : Field E] [inst_5 : ValuativeRel E]
+  [inst_6 : TopologicalSpace E] [inst_7 : IsNonarchimedeanLocalField E] [inst_8 : Algebra F E]
+  [inst_9 : ContinuousSMul F E] [inst_10 : FiniteDimensional F E]
+  [inst_11 : CharP (IsLocalRing.ResidueField ↥(ValuativeRel.valuation F).integer) 2] {V : Type u_3}
+  [inst_12 : AddCommGroup V] [inst_13 : Module ℂ V] [FiniteDimensional ℂ V] (ρ : Representation ℂ Gal(E/F) V),
+  Swan.LocalField.exponent (Swan.symSq ρ) - Swan.LocalField.exponent (Swan.altSq ρ) ≤ Swan.LocalField.exponent ρ
+@Swan.LocalField.mixed_bound : ∀ {F : Type u_1} {E : Type u_2} [inst : Field F] [inst_1 : ValuativeRel F]
+  [inst_2 : TopologicalSpace F] [inst_3 : IsNonarchimedeanLocalField F] [inst_4 : Field E] [inst_5 : ValuativeRel E]
+  [inst_6 : TopologicalSpace E] [inst_7 : IsNonarchimedeanLocalField E] [inst_8 : Algebra F E]
+  [inst_9 : ContinuousSMul F E] [inst_10 : FiniteDimensional F E] [IsGalois F E]
+  [inst_12 : CharP (IsLocalRing.ResidueField ↥(ValuativeRel.valuation F).integer) 2] {V : Type u_3}
+  [inst_13 : AddCommGroup V] [inst_14 : Module ℂ V] [FiniteDimensional ℂ V],
+  2 ≠ 0 →
+    ∀ (ρ : Representation ℂ Gal(E/F) V) {p : ↥(ValuativeRel.valuation F).integer},
+      Irreducible p →
+        0 ≤
+            Swan.LocalField.exponent ρ - Swan.LocalField.exponent (Swan.symSq ρ) +
+              Swan.LocalField.exponent (Swan.altSq ρ) ∧
+          Swan.LocalField.exponent ρ - Swan.LocalField.exponent (Swan.symSq ρ) +
+              Swan.LocalField.exponent (Swan.altSq ρ) ≤
+            2 * ↑(multiplicity p 2) *
+              Swan.fixedCodim ρ (Swan.DVR.idealRam Gal(E/F) (↥(ValuativeRel.valuation E).integer) 1)
+Swan.henniart_oi : ∀ (R : Type u_2) [inst : CommRing R] [inst_1 : IsDomain R] [inst_2 : IsDiscreteValuationRing R]
+  [inst_3 : CharP (IsLocalRing.ResidueField R) 2] [inst_4 : Finite (IsLocalRing.ResidueField R)] {G : Type u_1}
+  [inst_5 : Group G] [inst_6 : Finite G] [inst_7 : MulSemiringAction G R] [inst_8 : FaithfulSMul G R] {V : Type u_3}
+  [inst_9 : AddCommGroup V] [inst_10 : Module ℂ V] [IsAdicComplete (IsLocalRing.maximalIdeal R) R]
+  [FiniteDimensional ℂ V] (ρ : Representation ℂ G V),
+  Swan.swanExponent R (Swan.symSq ρ) - Swan.swanExponent R (Swan.altSq ρ) ≤ Swan.swanExponent R ρ
+Swan.swanExponent_formula : ∀ (R : Type u_2) [inst : CommRing R] [inst_1 : IsDomain R]
+  [inst_2 : IsDiscreteValuationRing R] [inst_3 : CharP (IsLocalRing.ResidueField R) 2]
+  [inst_4 : Finite (IsLocalRing.ResidueField R)] {G : Type u_1} [inst_5 : Group G] [inst_6 : Finite G]
+  [inst_7 : MulSemiringAction G R] [inst_8 : FaithfulSMul G R] {V : Type u_3} [inst_9 : AddCommGroup V]
+  [inst_10 : Module ℂ V] (ρ : Representation ℂ G V) {l : ℕ},
+  Swan.DVR.idealRam G R (l + 1) = ⊥ →
+    Swan.swanExponent R ρ =
+      ∑ i ∈ Finset.range l,
+        ↑(Nat.card ↥(Swan.DVR.idealRam G R (i + 1))) / ↑(Nat.card ↥(Swan.DVR.idealRam G R 0)) *
+          (↑(Module.finrank ℂ V) -
+            ↑(Module.finrank ℂ ↥(Representation.invariants (MonoidHom.comp ρ (Swan.DVR.idealRam G R (i + 1)).subtype))))
+@Swan.DVR.orthogonal_gap_of_form : ∀ {G : Type u_1} {V : Type u_2} [inst : Group G] [inst_1 : AddCommGroup V]
+  [inst_2 : Module ℂ V] [FiniteDimensional ℂ V] [inst_4 : Finite G] {R : Type u_3} [inst_5 : CommRing R]
+  [inst_6 : IsDomain R] [inst_7 : IsDiscreteValuationRing R] [CharP (IsLocalRing.ResidueField R) 2]
+  [Finite (IsLocalRing.ResidueField R)] [IsAdicComplete (IsLocalRing.maximalIdeal R) R]
+  [inst_11 : MulSemiringAction G R] [FaithfulSMul G R] {π : R},
+  Irreducible π →
+    Swan.DVR.ram G π 1 = ⊤ →
+      ∀ (ρ : Representation ℂ G V) [ρ.IsIrreducible],
+        ¬ρ.IsTrivial →
+          ∀ (B : LinearMap.BilinForm ℂ V),
+            B ≠ 0 →
+              B.IsSymm →
+                (∀ (g : G) (v w : V), (B ((ρ g) v)) ((ρ g) w) = (B v) w) →
+                  1 ≤ Swan.DVR.exponent π ρ - Swan.DVR.exponent π (Swan.symSq ρ) + Swan.DVR.exponent π (Swan.altSq ρ)
+'Swan.LocalField.henniart_oi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swan.LocalField.mixed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swan.henniart_oi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swan.swanExponent_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swan.DVR.orthogonal_gap_of_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swan.DVR.henniart_oi_3_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swan.DVR.cyclic_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swan.DVR.square_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swan.Filtration.inertiaInvolutionDepthSum_upper_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swan.Filtration.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
